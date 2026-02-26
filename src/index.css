@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-lg shadow-sm p-6;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold text-gray-900 mb-2;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 text-white rounded-lg transition-colors font-medium;
+    background-color: #0C8B6E;
+  }
+
+  .btn-primary:hover {
+    background-color: #0a7a5f;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-gray-100 text-gray-900 rounded-lg hover:bg-gray-200 transition-colors font-medium;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white cursor-pointer transition-colors relative;
+  }
+
+  .nav-item.active {
+    @apply text-white bg-gray-700;
+    border-left: 4px solid #0C8B6E;
+    padding-left: calc(1rem - 4px);
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-complete {
+    @apply bg-gray-800 text-white;
+  }
+
+  .status-ontrack {
+    @apply bg-emerald-100 text-emerald-800;
+  }
+
+  .status-warning {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .status-action {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .confidence-high {
+    @apply bg-emerald-100 text-emerald-800;
+  }
+
+  .confidence-medium {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .confidence-low {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .table-striped tbody tr:nth-child(even) {
+    @apply bg-gray-50;
+  }
+
+  .table-striped tbody tr:hover {
+    @apply bg-gray-100;
+  }
+
+  .readiness-tile {
+    @apply bg-white rounded-lg shadow-sm p-6 cursor-pointer hover:shadow-md transition-all border-2 border-transparent;
+  }
+
+  .readiness-tile.complete {
+    border-color: #10b981;
+    background-color: #f0fdf4;
+  }
+
+  .readiness-tile.pending {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+  }
+
+  .ai-message {
+    @apply flex gap-3 mb-4;
+  }
+
+  .ai-assistant {
+    background-color: #f0faf7;
+    @apply text-gray-900 rounded-lg p-3 rounded-bl-none;
+  }
+
+  .ai-user {
+    background-color: #0C8B6E;
+    @apply text-white rounded-lg p-3 rounded-br-none ml-auto;
+  }
+
+  .keyboard-shortcut {
+    @apply inline-block bg-gray-100 text-gray-700 px-2 py-1 rounded font-mono text-xs border border-gray-300;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  .stripe-pattern {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.03) 10px,
+      rgba(0, 0, 0, 0.03) 20px
+    );
+  }
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(12, 139, 110, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(12, 139, 110, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(12, 139, 110, 0);
+  }
+}
+
+.animate-slidedown {
+  animation: slideDown 0.3s ease-out;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Toast styles */
+.toast-enter {
+  animation: slideDown 0.3s ease-out;
+}
+
+.toast-exit {
+  animation: slideUp 0.3s ease-in;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
